@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회사 폐업 시 직원 대응 가이드</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: white;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e53e3e;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+
+    /* 긴급 체크리스트 */
+    .urgent-box {
+      background: #fff5f5;
+      border: 2px solid #fc8181;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 32px;
+    }
+
+    .urgent-box h2 {
+      color: #c53030;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .urgent-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .urgent-box ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.97rem;
+    }
+
+    .urgent-box ul li::before {
+      content: "✔";
+      color: #e53e3e;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* 단계 카드 */
+    .step-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .step-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      padding: 24px 28px;
+      border-left: 5px solid #3182ce;
+      position: relative;
+    }
+
+    .step-card.urgent { border-left-color: #e53e3e; }
+    .step-card.medium { border-left-color: #ed8936; }
+    .step-card.info   { border-left-color: #48bb78; }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #3182ce;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card.urgent .step-num { background: #e53e3e; }
+    .step-card.medium .step-num { background: #ed8936; }
+    .step-card.info   .step-num { background: #48bb78; }
+
+    .step-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1a202c;
+    }
+
+    .step-header .tag {
+      font-size: 0.72rem;
+      background: #ebf8ff;
+      color: #2b6cb0;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-weight: 600;
+    }
+
+    .step-card.urgent .tag { background: #fff5f5; color: #c53030; }
+    .step-card.medium .tag { background: #fffaf0; color: #c05621; }
+    .step-card.info   .tag { background: #f0fff4; color: #276749; }
+
+    .step-body p {
+      font-size: 0.93rem;
+      color: #4a5568;
+      margin-bottom: 10px;
+    }
+
+    .step-body ul, .step-body ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-body li {
+      font-size: 0.93rem;
+      color: #4a5568;
+    }
+
+    .step-body strong {
+      color: #1a202c;
+    }
+
+    .highlight-box {
+      background: #ebf8ff;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .highlight-box.red { background: #fff5f5; }
+    .highlight-box.green { background: #f0fff4; }
+    .highlight-box.yellow { background: #fffff0; }
+
+    /* 임금채권보장 표 */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    thead tr {
+      background: #2b6cb0;
+      color: white;
+    }
+
+    thead th {
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) { background: #f7fafc; }
+    tbody tr:nth-child(odd) { background: white; }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    /* 연락처 섹션 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .contact-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+
+    .contact-card .icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-card h4 {
+      font-size: 0.9rem;
+      color: #4a5568;
+      margin-bottom: 6px;
+    }
+
+    .contact-card .phone {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2b6cb0;
+    }
+
+    .contact-card p {
+      font-size: 0.78rem;
+      color: #718096;
+      margin-top: 4px;
+    }
+
+    /* 타임라인 */
+    .timeline {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      margin-bottom: 32px;
+    }
+
+    .timeline h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #1a202c;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .tl-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: -8px;
+      width: 2px;
+      background: #e2e8f0;
+    }
+
+    .tl-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: white;
+    }
+
+    .tl-content h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tl-content p {
+      font-size: 0.85rem;
+      color: #718096;
+    }
+
+    section h2.section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1a202c;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: #a0aec0;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.4rem; }
+      .step-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">긴급 대응 가이드</div>
+  <h1>회사 폐업·파산 시<br>직원이 해야 할 일</h1>
+  <p>급여·퇴직금 못 받았을 때 단계별 행동 지침</p>
+</header>
+
+<main>
+
+  <!-- 즉시 해야 할 것 -->
+  <div class="urgent-box">
+    <h2>⚠️ 지금 당장 해야 할 일 (증거 확보)</h2>
+    <ul>
+      <li>급여명세서 전부 사진/PDF로 저장 (카카오페이, 이메일 등 모든 경로)</li>
+      <li>근로계약서 사본 저장 (없으면 재직증명서라도 확보)</li>
+      <li>통장 입금내역 캡처 — 급여 입금된 날짜·금액 확인</li>
+      <li>마지막으로 급여 못 받은 달부터 날짜·금액 메모</li>
+      <li>퇴직금 계산 기준일(입사일, 퇴직일) 확인</li>
+      <li>회사 사업자등록번호, 대표자 이름, 주소 메모</li>
+    </ul>
+  </div>
+
+  <!-- 단계별 행동 -->
+  <section>
+    <h2 class="section-title">단계별 행동 지침</h2>
+    <div class="step-grid">
+
+      <div class="step-card urgent">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <h3>고용노동부에 체불임금 진정 신고</h3>
+          <span class="tag">즉시</span>
+        </div>
+        <div class="step-body">
+          <p>급여나 퇴직금을 못 받았다면 <strong>가장 먼저</strong> 진정을 접수해야 합니다.</p>
+          <ul>
+            <li>방법 1: 고용노동부 민원마당 <strong>온라인 신고</strong> (minwon.moel.go.kr)</li>
+            <li>방법 2: 관할 <strong>지방고용노동청·지청</strong> 직접 방문</li>
+            <li>방법 3: 전화 <strong>1350</strong> 상담 후 안내</li>
+          </ul>
+          <div class="highlight-box red">
+            진정이 접수되면 근로감독관이 사업주에게 출석 요구 → 지급 명령<br>
+            사업주가 무응답 시 <strong>형사처벌</strong> 가능 (3년 이하 징역 또는 3,000만원 이하 벌금)
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card urgent">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <h3>체불 확인서 발급받기</h3>
+          <span class="tag">진정 후 발급</span>
+        </div>
+        <div class="step-body">
+          <p>대지급금 신청에 필요한 핵심 서류입니다.</p>
+          <ul>
+            <li>고용노동부 지청에서 <strong>"체불 임금 등·사업주 확인서"</strong> 발급</li>
+            <li>진정 후 근로감독관이 조사 완료 시 발급 (보통 2~4주 소요)</li>
+            <li>회사가 이미 파산 선고를 받은 경우 법원에서도 확인 가능</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-card medium">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <h3>임금채권보장 대지급금 신청</h3>
+          <span class="tag">핵심 구제 수단</span>
+        </div>
+        <div class="step-body">
+          <p>회사 대신 <strong>국가(근로복지공단)</strong>가 체불 임금과 퇴직금을 지급해주는 제도입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>지급 범위</th>
+                  <th>상한액</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>체불 임금</strong></td>
+                  <td>최종 3개월분</td>
+                  <td>월 최대 약 700만원</td>
+                </tr>
+                <tr>
+                  <td><strong>체불 퇴직금</strong></td>
+                  <td>최종 3년분</td>
+                  <td>최대 약 2,100만원</td>
+                </tr>
+                <tr>
+                  <td><strong>휴업수당</strong></td>
+                  <td>최종 3개월분</td>
+                  <td>월 최대 약 700만원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="highlight-box green" style="margin-top:14px;">
+            <strong>신청 방법:</strong> 근로복지공단 방문 또는 온라인 (www.kcomwel.or.kr)<br>
+            <strong>신청 기한:</strong> 퇴직 후 <strong>2년 이내</strong> 반드시 신청!<br>
+            <strong>지급 시기:</strong> 서류 심사 후 보통 2~4주 내 지급
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card medium">
+        <div class="step-header">
+          <div class="step-num">4</div>
+          <h3>실업급여 신청</h3>
+          <span class="tag">퇴직 후 즉시</span>
+        </div>
+        <div class="step-body">
+          <p>회사 폐업·파산으로 퇴직하는 경우 <strong>비자발적 퇴직</strong>으로 인정되어 실업급여 수급 가능합니다.</p>
+          <ul>
+            <li>고용보험 가입 기간 <strong>180일(6개월) 이상</strong>이면 신청 가능</li>
+            <li>퇴직 후 <strong>12개월 이내</strong> 신청 (늦을수록 수급일 감소)</li>
+            <li>워크넷(work.go.kr) 구직 등록 → 고용센터 방문 신청</li>
+          </ul>
+          <div class="highlight-box yellow">
+            <strong>금액:</strong> 퇴직 전 평균임금의 60% × 소정급여일수<br>
+            <strong>하한액:</strong> 최저임금의 80% (2025년 기준 일 약 64,000원 내외)<br>
+            <strong>지급 기간:</strong> 고용보험 가입기간 및 나이에 따라 120~270일
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card info">
+        <div class="step-header">
+          <div class="step-num">5</div>
+          <h3>법원 파산 채권 신고</h3>
+          <span class="tag">파산 선고 시</span>
+        </div>
+        <div class="step-body">
+          <p>법원이 회사에 파산을 선고하면 <strong>파산관재인</strong>이 채권 신고를 공고합니다.</p>
+          <ul>
+            <li>공고 기간 내에 <strong>채권 신고서</strong> 제출 (법원 또는 파산관재인 사무소)</li>
+            <li>임금·퇴직금은 <strong>2순위 최우선 변제</strong> (세금보다도 우선)</li>
+            <li>회사 자산이 있을 경우 배당 받을 수 있음</li>
+          </ul>
+          <div class="highlight-box">
+            파산 공고는 법원 홈페이지(www.scourt.go.kr) → 공고/공시에서 확인 가능
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card info">
+        <div class="step-header">
+          <div class="step-num">6</div>
+          <h3>무료 법률 상담 활용</h3>
+          <span class="tag">필요시</span>
+        </div>
+        <div class="step-body">
+          <p>복잡하거나 금액이 클 경우 전문가 도움을 받으세요. 모두 <strong>무료</strong>입니다.</p>
+          <ul>
+            <li><strong>대한법률구조공단</strong> (132) — 무료 법률상담, 소송 지원</li>
+            <li><strong>고용노동부</strong> (1350) — 근로기준법 관련 전반</li>
+            <li><strong>근로복지공단</strong> (1588-0075) — 대지급금 상담</li>
+            <li>각 지역 <strong>노동복지센터</strong> 무료 상담</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 타임라인 -->
+  <div class="timeline">
+    <h2>행동 타임라인 (퇴직 시점 기준)</h2>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#e53e3e;">D-day</div>
+      <div class="tl-content">
+        <h4>퇴직 즉시</h4>
+        <p>증거 서류 확보 / 고용노동부 1350 전화 상담 / 구직 등록(워크넷)</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#ed8936;">1주</div>
+      <div class="tl-content">
+        <h4>퇴직 후 1주일 이내</h4>
+        <p>고용노동부 지청에 체불임금 진정 신고 / 실업급여 신청(고용센터 방문)</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#3182ce;">2~4주</div>
+      <div class="tl-content">
+        <h4>체불확인서 발급 후</h4>
+        <p>근로복지공단에 대지급금(임금채권보장) 신청</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#48bb78;">수시</div>
+      <div class="tl-content">
+        <h4>파산 선고 공고 시</h4>
+        <p>법원 파산 채권 신고 (공고 기간 내 제출)</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#718096;">2년</div>
+      <div class="tl-content">
+        <h4>반드시 2년 이내</h4>
+        <p>대지급금 신청 기한 만료 — 이 기한을 넘기면 지원 불가!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 연락처 -->
+  <section>
+    <h2 class="section-title">주요 연락처</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h4>고용노동부 상담</h4>
+        <div class="phone">1350</div>
+        <p>체불임금·근로기준법 전반</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🏢</div>
+        <h4>근로복지공단</h4>
+        <div class="phone">1588-0075</div>
+        <p>대지급금(임금채권보장) 신청</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">⚖️</div>
+        <h4>법률구조공단</h4>
+        <div class="phone">132</div>
+        <p>무료 법률상담 및 소송 지원</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">💼</div>
+        <h4>고용복지플러스센터</h4>
+        <div class="phone">1350</div>
+        <p>실업급여 신청·취업 지원</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요약 -->
+  <div class="urgent-box" style="border-color:#48bb78; background:#f0fff4;">
+    <h2 style="color:#276749;">핵심 요약</h2>
+    <ul>
+      <li style="font-size:0.97rem;">급여·퇴직금 체불 → <strong>고용노동부 1350</strong> 전화 후 진정 신고</li>
+      <li style="font-size:0.97rem;">국가가 대신 지급 → <strong>근로복지공단 대지급금</strong> (퇴직 후 2년 이내)</li>
+      <li style="font-size:0.97rem;">퇴직 즉시 <strong>실업급여</strong> 신청 (12개월 이내, 늦을수록 손해)</li>
+      <li style="font-size:0.97rem;">파산 선고 시 <strong>법원 채권 신고</strong>로 우선변제 대상 등록</li>
+      <li style="font-size:0.97rem;">모든 증거(계약서·급여명세서·통장내역) <strong>지금 바로 저장</strong></li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  본 가이드는 2025년 기준으로 작성되었습니다. 법령 변경 시 내용이 달라질 수 있으니 고용노동부(1350)에 최신 정보를 확인하세요.
+</footer>
+
+</body>
+</html>
